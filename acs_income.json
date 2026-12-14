@@ -6,8 +6,26 @@
   "marginOfErrorVariable": "B19013_001M",
   "geographyType": "ZIP Code Tabulation Area",
   "records": {
-    "98115": null,
-    "98125": null,
-    "98155": null
+    "98115": {
+      "zip": "98115",
+      "name": "ZCTA5 98115",
+      "income": 156142,
+      "marginOfError": 10611,
+      "source": "U.S. Census Bureau"
+    },
+    "98125": {
+      "zip": "98125",
+      "name": "ZCTA5 98125",
+      "income": 99868,
+      "marginOfError": 4614,
+      "source": "U.S. Census Bureau"
+    },
+    "98155": {
+      "zip": "98155",
+      "name": "ZCTA5 98155",
+      "income": 131540,
+      "marginOfError": 8395,
+      "source": "U.S. Census Bureau"
+    }
   }
 }
