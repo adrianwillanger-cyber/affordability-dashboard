@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "dataset": "2024 ACS 5-Year",
+  "table": "B19013",
+  "estimateVariable": "B19013_001E",
+  "marginOfErrorVariable": "B19013_001M",
+  "geographyType": "ZIP Code Tabulation Area",
+  "records": {
+    "98115": null,
+    "98125": null,
+    "98155": null
+  }
+}
