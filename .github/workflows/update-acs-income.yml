@@ -1,0 +1,56 @@
+name: Update ACS income data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 10 1 * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-acs-income
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Update ACS JSON
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: node update_acs_income.mjs
+
+      - name: Validate ACS JSON
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import { validateAcsIncome } from './validate_acs_income.js';
+          const data = JSON.parse(fs.readFileSync('./acs_income.json', 'utf8'));
+          const result = validateAcsIncome(data);
+          if (!result.ok) {
+            console.error(result.errors.join('\n'));
+            process.exit(1);
+          }
+          console.log('ACS JSON validation passed');
+          NODE
+
+      - name: Commit changed data
+        run: |
+          if git diff --quiet -- acs_income.json; then
+            echo 'No ACS data change.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add acs_income.json
+          git commit -m 'Update ACS income data'
+          git push
