@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Seattle Affordability Dashboard</title>
+  <style>
+    :root{--ink:#17212b;--muted:#667381;--bg:#f4f6f7;--card:#fff;--accent:#a86f2d;--line:#dde2e5}
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--bg)}
+    header{background:#17212b;color:white;padding:36px 20px}header div,main{max-width:1050px;margin:auto}
+    h1{margin:0 0 8px;font-size:clamp(28px,5vw,46px)}header p{margin:0;color:#d4dade}
+    main{padding:28px 20px 48px}.intro{margin-bottom:22px}.intro h2{margin-bottom:7px}.intro p{color:var(--muted);line-height:1.5}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+    .zip{font-size:15px;color:var(--accent);font-weight:700;letter-spacing:.08em}.income{font-size:34px;font-weight:700;margin:12px 0 5px}.label,.moe,.source{color:var(--muted)}.label{font-size:14px}.moe{margin-top:18px;font-size:14px}.source{font-size:12px;margin-top:8px}
+    #status{padding:14px 0;color:var(--muted)}.error{color:#9b2c2c}.foot{margin-top:22px;color:var(--muted);font-size:13px;line-height:1.45}
+  </style>
+</head>
+<body>
+<header><div><h1>Seattle Affordability Dashboard</h1><p>Household income context for selected Northeast Seattle ZIP Code Tabulation Areas</p></div></header>
+<main>
+  <section class="intro"><h2>Median household income</h2><p>The values below are loaded directly from the repository's validated Census JSON data layer. The dashboard does not contain a Census API key.</p></section>
+  <div id="status">Loading Census data…</div>
+  <section id="cards" class="grid" aria-live="polite"></section>
+  <p class="foot">Source: U.S. Census Bureau, 2024 ACS 5-Year, table B19013. Margin of error is displayed with each estimate.</p>
+</main>
+<script>
+const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+async function loadIncome(){
+  const status=document.getElementById('status'), cards=document.getElementById('cards');
+  try{
+    const response=await fetch('./acs_income.json',{cache:'no-store'});
+    if(!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data=await response.json();
+    if(data.table!=='B19013'||!data.records) throw new Error('Unexpected data format');
+    const zips=['98115','98125','98155'];
+    const frag=document.createDocumentFragment();
+    for(const zip of zips){
+      const r=data.records[zip];
+      if(!r||!Number.isFinite(r.income)||!Number.isFinite(r.marginOfError)) throw new Error(`Missing validated record for ${zip}`);
+      const article=document.createElement('article'); article.className='card';
+      const z=document.createElement('div'); z.className='zip'; z.textContent=`ZIP ${r.zip}`;
+      const i=document.createElement('div'); i.className='income'; i.textContent=money.format(r.income);
+      const l=document.createElement('div'); l.className='label'; l.textContent='Median household income';
+      const m=document.createElement('div'); m.className='moe'; m.textContent=`Margin of error: ±${money.format(r.marginOfError)}`;
+      const s=document.createElement('div'); s.className='source'; s.textContent=r.source;
+      article.append(z,i,l,m,s); frag.append(article);
+    }
+    cards.replaceChildren(frag); status.hidden=true;
+  }catch(err){status.className='error';status.textContent='Census income data could not be loaded. Please try again later.';console.error(err);}
+}
+loadIncome();
+</script>
+</body>
+</html>
