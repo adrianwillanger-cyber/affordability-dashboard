@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "dataset": "Realty Toolkit MLS export",
+  "sourceFile": "Realty Toolkit - 2026-12-14T170259.159.csv",
+  "generatedFrom": "Sold listings with selling dates 2026-06-17 through 2026-12-14",
+  "metric": "medianSoldPrice",
+  "currency": "USD",
+  "deduplication": {
+    "rawEligibleRows": 510,
+    "uniqueClosings": 506,
+    "rule": "Normalized address + selling date + selling price"
+  },
+  "records": {
+    "all": {
+      "zipScope": [
+        "98115",
+        "98125",
+        "98155"
+      ],
+      "windowDays": 90,
+      "windowStart": "2026-09-15",
+      "windowEnd": "2026-12-14",
+      "soldCount": 306,
+      "medianSoldPrice": 858750
+    },
+    "98115": {
+      "zip": "98115",
+      "windowDays": 90,
+      "windowStart": "2026-09-15",
+      "windowEnd": "2026-12-14",
+      "soldCount": 130,
+      "medianSoldPrice": 959500,
+      "soldCount90": 130,
+      "soldCount180": 213,
+      "productBreakdown": {
+        "Condo/Co-op": {
+          "soldCount": 15,
+          "medianSoldPrice": 400000
+        },
+        "Small-lot/Townhome": {
+          "soldCount": 25,
+          "medianSoldPrice": 795000
+        },
+        "Traditional/Other SFH": {
+          "soldCount": 90,
+          "medianSoldPrice": 1137500
+        }
+      }
+    },
+    "98125": {
+      "zip": "98125",
+      "windowDays": 90,
+      "windowStart": "2026-09-15",
+      "windowEnd": "2026-12-14",
+      "soldCount": 99,
+      "medianSoldPrice": 730000,
+      "soldCount90": 99,
+      "soldCount180": 160,
+      "productBreakdown": {
+        "Condo/Co-op": {
+          "soldCount": 31,
+          "medianSoldPrice": 500000
+        },
+        "Small-lot/Townhome": {
+          "soldCount": 11,
+          "medianSoldPrice": 589500
+        },
+        "Traditional/Other SFH": {
+          "soldCount": 57,
+          "medianSoldPrice": 915000
+        }
+      }
+    },
+    "98155": {
+      "zip": "98155",
+      "windowDays": 90,
+      "windowStart": "2026-09-15",
+      "windowEnd": "2026-12-14",
+      "soldCount": 77,
+      "medianSoldPrice": 795000,
+      "soldCount90": 77,
+      "soldCount180": 133,
+      "productBreakdown": {
+        "Condo/Co-op": {
+          "soldCount": 7,
+          "medianSoldPrice": 328000
+        },
+        "Small-lot/Townhome": {
+          "soldCount": 6,
+          "medianSoldPrice": 786250
+        },
+        "Traditional/Other SFH": {
+          "soldCount": 64,
+          "medianSoldPrice": 842500
+        }
+      }
+    }
+  }
+}
